@@ -1,0 +1,136 @@
+[gd_scene load_steps=15 format=3 uid="uid://c4tkvckfoic26"]
+
+[ext_resource type="Script" uid="uid://b1fpos4hxvt6r" path="res://player.gd" id="1_rpg24"]
+[ext_resource type="Script" uid="uid://b8ugvwtupa1fd" path="res://mesh_instance_2d.gd" id="2_3vi8l"]
+[ext_resource type="Script" uid="uid://cccnqq2o8xm1n" path="res://collision_shape_2d.gd" id="2_8rhti"]
+[ext_resource type="Script" uid="uid://b73ivwgdna2mj" path="res://weapo_pivot.gd" id="4_21bcp"]
+[ext_resource type="Script" uid="uid://buk1tsig6sfpc" path="res://player2.gd" id="4_ohhpf"]
+[ext_resource type="Script" uid="uid://dpsobfiec5fjn" path="res://weapon.gd" id="5_42dj3"]
+[ext_resource type="Texture2D" uid="uid://bctatlyq3d1va" path="res://black-sword-on-transparent-background-crossed-knight-sword-ancient-weapon-cartoon-design-free-png.png" id="5_tpea4"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_g5ejs"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ohhpf"]
+friction = 0.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g5ejs"]
+size = Vector2(1149.8125, 656.9375)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_8rhti"]
+friction = 0.0
+bounce = 1.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3vi8l"]
+radius = 51.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_8rhti"]
+radius = 50.0
+height = 100.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_56f15"]
+radius = 12.0
+height = 156.0
+
+[node name="Base" type="Node2D"]
+material = SubResource("CanvasItemMaterial_g5ejs")
+position = Vector2(1, -2)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+position = Vector2(-2, 0)
+physics_material_override = SubResource("PhysicsMaterial_ohhpf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(-574.90625, 328.46875)
+shape = SubResource("RectangleShape2D_g5ejs")
+
+[node name="player" type="RigidBody2D" parent="StaticBody2D"]
+mass = 0.001
+physics_material_override = SubResource("PhysicsMaterial_8rhti")
+gravity_scale = 0.0
+can_sleep = false
+linear_velocity = Vector2(2000, 1500)
+angular_velocity = -2.0943952
+script = ExtResource("1_rpg24")
+speed = 500
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D/player"]
+position = Vector2(769, 305)
+shape = SubResource("CircleShape2D_3vi8l")
+script = ExtResource("2_8rhti")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="StaticBody2D/player"]
+modulate = Color(1, 0, 0, 1)
+position = Vector2(768, 305)
+mesh = SubResource("SphereMesh_8rhti")
+script = ExtResource("2_3vi8l")
+
+[node name="WeapoPivot" type="Node2D" parent="StaticBody2D/player"]
+position = Vector2(770, 305)
+script = ExtResource("4_21bcp")
+
+[node name="Area2D" type="Area2D" parent="StaticBody2D/player/WeapoPivot"]
+script = ExtResource("5_42dj3")
+speed_boost = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D/player/WeapoPivot/Area2D"]
+position = Vector2(1, 128)
+scale = Vector2(0.5542857, 0.56285715)
+texture = ExtResource("5_tpea4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D/player/WeapoPivot/Area2D"]
+position = Vector2(2, 128)
+shape = SubResource("CapsuleShape2D_56f15")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(576, -328)
+shape = SubResource("RectangleShape2D_g5ejs")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(575, 984)
+shape = SubResource("RectangleShape2D_g5ejs")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(1726, 329)
+shape = SubResource("RectangleShape2D_g5ejs")
+
+[node name="Line2D" type="Line2D" parent="StaticBody2D"]
+position = Vector2(0, 7)
+points = PackedVector2Array(0, 657, 1151, 654, 1151, 2, 1, -5, 0, 657)
+
+[node name="player2" type="RigidBody2D" parent="StaticBody2D"]
+mass = 0.001
+physics_material_override = SubResource("PhysicsMaterial_8rhti")
+gravity_scale = 0.0
+can_sleep = false
+linear_velocity = Vector2(2000, 1500)
+angular_velocity = -2.0943952
+script = ExtResource("4_ohhpf")
+speed = 500
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D/player2"]
+position = Vector2(298, 371)
+shape = SubResource("CircleShape2D_3vi8l")
+script = ExtResource("2_8rhti")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="StaticBody2D/player2"]
+modulate = Color(0, 0, 0.93333334, 1)
+position = Vector2(300, 368)
+mesh = SubResource("SphereMesh_8rhti")
+script = ExtResource("2_3vi8l")
+
+[node name="WeapoPivot" type="Node2D" parent="StaticBody2D/player2"]
+position = Vector2(298, 373)
+script = ExtResource("4_21bcp")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D/player2/WeapoPivot"]
+position = Vector2(3, 130)
+scale = Vector2(0.5542857, 0.56285715)
+texture = ExtResource("5_tpea4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D/player2/WeapoPivot"]
+position = Vector2(2, 128)
+shape = SubResource("CapsuleShape2D_56f15")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(572, 328)
+limit_enabled = false
